@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VISION - Victoria's Secret</title>
+<style>
+/:root{
+  --pink:#f6c7d9;
+  --deep-pink:#6d2136;
+  --button-pink:#e35d87;
+  --card-bg: rgba(255,255,255,0.95);
+  --text-color: #333;
+}
+
+html, body {
+  margin: 0;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background-color: var(--pink);
+  color: var(--text-color);
+  min-height: 100vh;
+}
+
+/* Confetti background for main content */
+body {
+ body {
+  /* Solid base pink color */
+  background-color: var(--pink); 
+
+  /* Layer 1: The Repeating Glitter Image */
+  background-image: url('https://i.imgur.com/eBf2q5d.png'); 
+
+  /* Ensure the image tile fills the entire screen */
+  background-repeat: repeat; 
+  background-size: 300px; /* Adjust size to control sparkle density */
+  
+  /* Layer 2: Soft Confetti Overlay (optional, but looks nice) */
+  /* This ensures the image covers the entire viewport */
+  background-attachment: fixed; 
+}
+
+/* --- Gate Styles (Only applies to index.html) --- */
+#gate {
+  height: 100vh;
+  width: 100%;
+  background-image: url('gate-background.jpg'); /* REPLACE THIS IMAGE */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 80px;
+  position: relative;
+}
+#welcome-title {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 56px;
+  color: var(--deep-pink);
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 12px 40px;
+}
+#box {
+  width: 360px;
+  background: var(--card-bg);
+  border-radius: 28px;
+  padding: 26px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  text-align: center;
+  border: 6px solid rgba(255, 255, 255, 0.6);
+}
+#pass {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #e9c7d4;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+#hint {
+  font-size: 12px;
+  color: #777;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+button#reveal {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  background: var(--button-pink);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media(max-width:520px){
+  #box{width:90%}
+  #welcome-title{font-size:34px}
+}
+
+/* --- Header & Navigation Styles (Applies to all content pages) --- */
+.header {
+  background-color: var(--pink);
+  padding: 30px 0 10px;
+  text-align: center;
+  border-bottom: 3px solid var(--deep-pink);
+  margin-bottom: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.main-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--deep-pink);
+  letter-spacing: 2px;
+  margin: 0 0 5px 0;
+}
+.sub-title {
+  font-size: 18px;
+  color: var(--deep-pink);
+  margin: 0 0 15px 0;
+  letter-spacing: 1px;
+}
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px 0;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: bold;
+}
+.nav a {
+  color: var(--deep-pink);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-bottom: 2px solid transparent;
+  transition: border-bottom 0.3s;
+}
+.nav a:hover, .nav a.active {
+  border-bottom: 2px solid var(--button-pink);
+}
+
+/* --- Layouts & Content Styling --- */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 50px;
+}
+.content-title {
+    font-size: 38px;
+    color: var(--deep-pink);
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+.content-section {
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+.content-section p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Home Page Hero */
+.hero {
+  position: relative;
+  height: 500px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 60px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.2);
+}
+.hero-text {
+  position: relative;
+  color: white;
+  font-size: 36px;
+  font-weight: 400;
+  font-style: italic;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+}
+.hero-buttons {
+  position: relative;
+  display: flex;
+  gap: 20px;
+}
+.hero-button {
+  background-color: var(--button-pink);
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: background-color 0.3s;
+  text-decoration: none;
+}
+.slider-dots { display: flex; gap: 8px; margin-top: 20px; }
+.dot { width: 8px; height: 8px; background-color: rgba(255, 255, 255, 0.5); border-radius: 50%; }
+.dot.active { background-color: white; }
+
+/* Vision & Moodboard Grid */
+.vision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+.vision-grid img, .moodboard-grid img {
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.moodboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    height: 600px;
+}
+.moodboard-grid img:nth-child(1) { grid-column: 1 / 2; grid-row: 1 / 2; }
+.moodboard-grid img:nth-child(2) { grid-column: 2 / 3; grid-row: 1 / 3; } /* Large central column */
+.moodboard-grid img:nth-child(3) { grid-column: 3 / 4; grid-row: 1 / 2; }
+.moodboard-grid img:nth-child(4) { grid-column: 1 / 2; grid-row: 2 / 3; }
+.moodboard-grid img:nth-child(5) { grid-column: 3 / 4; grid-row: 2 / 3; }
+.moodboard-grid img:nth-child(6) { grid-column: 1 / 2; grid-row: 3 / 4; }
+.moodboard-grid img:nth-child(7) { grid-column: 2 / 4; grid-row: 3 / 4; } /* Spans two columns */
+
+
+/* Pieces Layout */
+.pieces-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+.pieces-text { flex: 2; }
+.pieces-images { flex: 1; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+.pieces-images img { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+.limited-drop-section { 
+    margin-top: 40px; 
+    padding: 20px; 
+    border-top: 2px solid var(--button-pink);
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+}
+
+/* Implementation Layout */
+.implementation-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+    border-bottom: 1px dashed var(--button-pink);
+    padding-bottom: 30px;
+}
+.implementation-section:last-child { border-bottom: none; }
+
+.text-column h3 {
+    font-size: 22px;
+    color: var(--deep-pink);
+    margin-top: 0;
+}
+.implementation-image-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.implementation-image-column img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.feature-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+.feature-list li {
+    margin-bottom: 10px;
+}
+.feature-list li strong {
+    color: var(--deep-pink);
+    display: block;
+    margin-bottom: 5px;
+}
+/* Responsive adjustments */
+@media(max-width:768px){
+    .pieces-layout, .implementation-section {
+        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+    }
+    .moodboard-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        height: auto;
+    }
+    .moodboard-grid img {
+        grid-column: auto !important;
+        grid-row: auto !important;
+    }
+    .vision-grid { grid-template-columns: 1fr 1fr; }
+}/
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1 class="main-title">SECRET, REVEALED</h1>
+  <h2 class="sub-title">VICTORIA'S SECRET</h2>
+  <nav class="nav">
+    <a href="aboutme.html">ABOUT ME</a>
+    <a href="moodboard.html">MOODBOARD</a>
+    <a href="vision.html" class="active">VISION</a>
+    <a href="pieces.html">PIECES</a>
+    <a href="imply.html">IMPLEMENTATION</a>
+  </nav>
+</div>
+
+<div class="container">
+  <h2 class="content-title">VISION</h2>
+  <div class="content-section">
+    <div class="vision-grid">
+      <img src="vision-1.jpg" alt="Lingerie in a bathroom">
+      <img src="vision-2.jpg" alt="Corset and phone">
+      <img src="vision-3.jpg" alt="Pink satin robe">
+      <img src="vision-4.jpg" alt="Person crouched in bathroom">
+      <img src="vision-5.jpg" alt="Pink sheer loungewear">
+      <img src="vision-6.jpg" alt="Person holding cards in pink babydoll">
+    </div>
+    
+    <p style="text-align: center; margin-top: 20px; font-weight: bold; font-size: 1.1em;">
+        This concept captures a whimsical, organic, and ultra-girly 'dress up' aesthetic, translating the luxurious feeling of Victoria's Secret lingerie into an intimate, home-style environment. It feels like a glamorous slumber party or a dreamy morning spent lounging.
+    </p>
+    <p style="text-align: center; font-style: italic;">
+        This rebranding is about making luxury feel attainable and turning the act of getting dressed (or undressed) into a playful, and chic ritual.
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
